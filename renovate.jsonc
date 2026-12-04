@@ -8,6 +8,8 @@
   "automergeType": "branch",
   "pruneBranchAfterAutomerge": true,
   "semanticCommits": "enabled",
+  "semanticCommitType": "build",
+  "semanticCommitScope": "deps",
   "enabledManagers": [
     "custom.regex",
     "github-actions",
@@ -31,8 +33,6 @@
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
-      "semanticCommitType": "ci",
-      "semanticCommitScope": "actions",
       "commitMessageAction": "bump",
       "commitMessageTopic": "{{{depName}}}"
     },
@@ -49,9 +49,7 @@
     },
     {
       "matchManagers": ["dockerfile"],
-      "semanticCommitType": "build",
-      "semanticCommitScope": "container",
-      "commitMessageAction": "Refresh",
+      "commitMessageAction": "refresh",
       "commitMessageTopic": "base image",
       "commitMessageLowerCase": "never",
       "matchUpdateTypes": ["digest"],
@@ -60,15 +58,13 @@
     {
       "matchManagers": ["custom.regex"],
       "matchPackageNames": ["anomalyco/opencode"],
-      "semanticCommitType": "build",
-      "semanticCommitScope": "container",
       "commitMessageTopic": "{{{depName}}}",
       "commitMessageLowerCase": "never"
     },
     {
       "matchPackageNames": ["anomalyco/opencode"],
       "matchUpdateTypes": ["minor", "major"],
-      "commitMessageAction": "Upgrade",
+      "commitMessageAction": "upgrade",
       "draftPR": false,
       "addLabels": ["manual-review"],
       "changelogUrl": "https://opencode.ai/changelog",
@@ -78,7 +74,7 @@
     {
       "matchPackageNames": ["anomalyco/opencode"],
       "matchUpdateTypes": ["patch"],
-      "commitMessageAction": "Patch",
+      "commitMessageAction": "patch",
       "automerge": true
     }
   ]
