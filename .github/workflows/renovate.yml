@@ -2,7 +2,7 @@ name: Renovate
 
 on:
   schedule:
-    - cron: "11,22,33,44,55 */6 * * *"
+    - cron: "48 */12 * * *"
   workflow_dispatch:
   workflow_run:
     workflows: ["Build and Push Container"]
